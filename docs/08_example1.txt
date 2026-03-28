@@ -1,0 +1,32 @@
+                                                                       
+                NeoPixel Driver Example                               |                 GPIO 24-Input / 24-Output Example
+                                                                      |
+  +-----------------------------+                                     |   +---------+          Parallel         Parallel          Parallel        
+  |                        {pb} |                                     |   |  PRISM  |           Inputs          Inputs            Inputs          
+  |            PRISM            |                                     |   |         |          |  |  |           |  |  |           |  |  |        
+  |                             |   +------------+   +------------+   |   |         |          v  v  v           v  v  v           v  v  v           
+  |                             |   |            |   |            |   |   |         |       +------------+    +------------+    +------------+       
+  |  +-------------+            |   |  NeoPixel  |   |  NeoPixel  |   |   |         |       |   74165    |    |   74165    |    |   74165    |       
+  |  |   24-bit    |            |   |    LED     |   |    LED     |   |   |         |       |            |    |            |    |            |       
+  |  |  shift Reg  |            |   |            |   |            |   |   |uo_out[1]+------>|ld/shift    | -->|ld/shift    | -->|ld/shift    |       
+  |  |{pw}   shift |  uo_out[0] +-->| Data       +-->| Data       |   |   |uo_out[7]+--*--->|clk         | -->|clk         | -->|clk         |       
+  |  +-------------+            |   |            |   |            |   |   |         |  | 0->|in  ser  out+--->|in  ser  out+--->|in  ser  out+--+    
+  |                             |   |            |   |            |   |   |         |  |    +------------+    +------------+    +------------+  |    
+  |  +---------------+          |   |            |   |            |   |   | uo_in[0]|<-|--------------------------------------------------------+    
+  |  | 8-bit Counter |          |   +------------+   +------------+   |   |         |  |                                                             
+  |  |    used as    |          |                                     |   |         |  |       Parallel          Parallel          Parallel        
+  |  |   bit timer   |          |                                     |   |         |  |       outputs           outputs           outputs         
+  |  +---------------+          |                                     |   |         |  |       ^  ^  ^           ^  ^  ^           ^  ^  ^        
+  |    {pw}                     |                                     |   |   {pb}  |  |       |  |  |           |  |  |           |  |  |        
+  |              host_interrupt +------>                              |   |         |  |    +--+--+--+---+    +--+--+--+---+    +--+--+--+---+    
+  +-----------------------------+                                     |   |         |  |    |   74595    |    |   74595    |    |   74595    |    
+                                                                      |   |         |  |    |            |    |            |    |            |    
+                                                                      |   |         |  +--->|clk         | -->|clk         | -->|clk         |    
+                                                                      |   |uo_out[2]+------>|ld/shift    | -->|ld/shift    | -->|ld/shift    |    
+                                                                      |   |uo_out[5]+------>|in  ser  out+--->|in  ser  out+--->|in  ser  out|
+                                                                      |   |         |       +------------+    +------------+    +------------+
+                                                                      |   |         | 
+                                                                 {pl} |   +---------+  
+                                                                       
+{:FILE theme light scale 0.8 font-size 12}
+{:pl linemode line-style dashed stroke 5 line cPURPLE}

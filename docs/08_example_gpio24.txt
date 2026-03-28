@@ -1,0 +1,30 @@
+
+     +---------+          Parallel         Parallel          Parallel        
+     |  PRISM  |           Inputs          Inputs            Inputs          
+     |         |          |  |  |           |  |  |           |  |  |        
+     |         |          v  v  v           v  v  v           v  v  v        
+     |         |       +------------+    +------------+    +------------+    
+     |         |       |   74165    |    |   74165    |    |   74165    |    
+     |         |       |            |    |            |    |            |    
+     |uo_out[1]+------>|ld/shift    | -->|ld/shift    | -->|ld/shift    |    
+     |uo_out[7]+--*--->|clk         | -->|clk         | -->|clk         |    
+     |         |  | 0->|in  ser  out+--->|in  ser  out+--->|in  ser  out+--+ 
+     |         |  |    +------------+    +------------+    +------------+  | 
+     | uo_in[0]|<-|--------------------------------------------------------+ 
+     |         |  |                                                          
+     |         |  |       Parallel          Parallel          Parallel        
+     |         |  |       outputs           outputs           outputs         
+     |         |  |       ^  ^  ^           ^  ^  ^           ^  ^  ^        
+     |   {pb}  |  |       |  |  |           |  |  |           |  |  |        
+     |         |  |    +--+--+--+---+    +--+--+--+---+    +--+--+--+---+    
+     |         |  |    |   74595    |    |   74595    |    |   74595    |    
+     |         |  |    |            |    |            |    |            |    
+     |         |  +--->|clk         | -->|clk         | -->|clk         |    
+     |uo_out[2]+------>|ld/shift    | -->|ld/shift    | -->|ld/shift    |    
+     |uo_out[5]+------>|in  ser  out+--->|in  ser  out+--->|in  ser  out|
+     |         |       +------------+    +------------+    +------------+
+     |         | 
+     +---------+  
+
+{:FILE theme light scale 0.8 font-size 12}
+
