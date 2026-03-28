@@ -32,7 +32,7 @@ module tb ();
 `endif
 `endif
 
-  tt_um_tqv_peripheral_harness test_harness (
+  tt_um_prism_lite test_harness (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
