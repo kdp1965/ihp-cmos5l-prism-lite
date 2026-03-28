@@ -14,7 +14,7 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ihp-cmos51
+        uses: TinyTapeout/tt-gds-action@ihp-cmos5l
         with:
           pdk: ihp
 
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Run Tiny Tapeout Precheck
-        uses: TinyTapeout/tt-gds-action/precheck@ihp-cmos51
+        uses: TinyTapeout/tt-gds-action/precheck@ihp-cmos5l
         with:
           pdk: ihp
 
@@ -37,7 +37,7 @@ jobs:
           submodules: recursive
 
       - name: GL test
-        uses: MichaelBell/tt-gds-action/gl_test@ihp-cmos51
+        uses: MichaelBell/tt-gds-action/gl_test@ihp-cmos5l
         with:
           pdk: ihp
           make-targets: core prog
@@ -52,7 +52,7 @@ jobs:
           submodules: recursive
 
       - name: GL test
-        uses: MichaelBell/tt-gds-action/gl_test@ihp-cmos51
+        uses: MichaelBell/tt-gds-action/gl_test@ihp-cmos5l
         with:
           pdk: ihp
           make-targets: peri
@@ -64,4 +64,4 @@ jobs:
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ihp-cmos51
+      - uses: TinyTapeout/tt-gds-action/viewer@ihp-cmos5l
