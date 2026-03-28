@@ -51,18 +51,18 @@ module prism_latch_reg
     /* verilator lint_off PINMISSING */
     genvar b;
     generate
-        (* keep = 1 *) sky130_fd_sc_hd__and2_1 gate_and (.A(enable), .B(wr), .X(pre_reset));
+        (* keep = 1 *) sg13cmos5l_and2_1 gate_and (.A(enable), .B(wr), .X(pre_reset));
         if (WIDTH < 6) begin : GEN_OR_X1
-            (* keep = 1 *) sky130_fd_sc_hd__or2_1 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
+            (* keep = 1 *) sg13cmos5l_or2_1 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
         end else if (WIDTH < 12) begin : GEN_OR_X2
-            (* keep = 1 *) sky130_fd_sc_hd__or2_2 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
+            (* keep = 1 *) sg13cmos5l_or2_2 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
         end else begin : GEN_OR_X4
-            (* keep = 1 *) sky130_fd_sc_hd__or2_4 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
+            (* keep = 1 *) sg13cmos5l_or2_2 gate_or (.A(pre_reset), .B(~rst_n), .X(gate));
         end
         
         for (b = 0; b < WIDTH; b = b + 1)
         begin : gen_prism_bit
-            (* keep = 1 *) sky130_fd_sc_hd__dlxtp_1 prism_cfg_bit
+            (* keep = 1 *) sg13cmos5l_dlhq_1 prism_cfg_bit
             (
                 .D    (data_in[b]),
                 .GATE (gate),

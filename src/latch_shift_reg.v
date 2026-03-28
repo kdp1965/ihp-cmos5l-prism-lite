@@ -58,7 +58,7 @@ module latch_shift_reg
     begin : gen_prism_reg
         for (b = 0; b < WIDTH; b = b + 1)
         begin : gen_prism_bit
-            sky130_fd_sc_hd__dlxtp_1 prism_cfg_bit
+            sg13cmos5l_dlhq_1 prism_cfg_bit
             (
                 .D((i == 0) ? data_in[b] : latch_regs[i-1][b]),
                 .GATE(latch_en[i] | !rst_n),

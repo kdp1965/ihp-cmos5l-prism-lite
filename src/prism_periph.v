@@ -186,7 +186,7 @@ module tqvp_prism (
     assign clk_div2 = clk_gate & clk;
 `else
     /* verilator lint_off PINMISSING */
-    sky130_fd_sc_hd__dlclkp_4 CG( .CLK(clk), .GCLK(clk_div2), .GATE(clk_gate) );
+    sg13cmos5l_lgcp_1 CG( .CLK(clk), .GCLK(clk_div2), .GATE(clk_gate) );
     /* verilator lint_on PINMISSING */
 `endif
 `endif
